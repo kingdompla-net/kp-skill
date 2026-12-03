@@ -2,7 +2,7 @@
 name: kp-api-init
 description: "KP Firebase Functions 저장소에 새 도메인 codebase와 최초 HTTP router를 설계하고, 환경별 실행·배포 지침을 준비할 때 사용합니다."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # KP API 코드베이스 초기화
@@ -58,7 +58,7 @@ metadata:
 
 - unit tests, lint, format check를 실행합니다. HTTP/API 연동은 [`kp-api-test-deploy`](../kp-api-test-deploy/SKILL.md)를 사용해 unit test 다음에 격리된 Local Emulator Suite 검증을 진행합니다. emulator가 없는 외부 service는 mock/stub 처리합니다.
 - 격리된 전용 test Firebase project가 확인되지 않으면 test function을 원격 배포하지 않습니다. `test*Router`는 별도 GCP sandbox가 아닐 수 있으므로 먼저 [테스트 환경 참조](../kp-api-test-deploy/references/test-environments.md)를 확인합니다.
-- 초기화 종료 전에 [프로젝트 로컬 설치 지침](references/plugin-skills.md)을 읽고 기존 API Skill과 사용자 수정을 보존하면서 `kp-api-init`을 제외한 이 플러그인의 누락된 여섯 Skill만 설치합니다. `kp-app-skill`은 설치하지 않습니다. `--global`/`-g`를 쓰지 않습니다. 설치 후 추가한 API Skill과 실제 프로젝트·에이전트 경로를 사용자에게 알립니다.
+- 초기화 종료 전에 [프로젝트 로컬 설치 지침](references/plugin-skills.md)을 읽고 기존 API Skill과 사용자 수정을 보존하면서 `kp-api-init`을 제외한 이 플러그인의 누락된 일곱 Skill만 설치합니다. `kp-app-skill`은 설치하지 않습니다. `--global`/`-g`를 쓰지 않습니다. 설치 후 추가한 API Skill과 실제 프로젝트·에이전트 경로를 사용자에게 알립니다.
 - 초기화는 실제 DEV·PRD 배포를 포함하지 않습니다. 사용자가 환경·함수 범위를 명시해 배포를 요청했을 때만 `kp-api-test-deploy` 결과를 먼저 확인한 뒤 `kp-api-deploy`를 사용합니다.
 
 ## 종료 보고

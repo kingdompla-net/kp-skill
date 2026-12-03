@@ -2,7 +2,7 @@
 
 # KP Skill
 
-KP Skill provides agent-neutral guidance reusable across Kingdom Planet projects. `kp-app-skill` covers React app initialization, API integration, image optimization, Firebase Hosting previews, and live deployment; `kp-api-skill` covers Firebase Functions initialization, endpoints, workers, isolated testing, deployment, and API documentation; `kp-skill-manager` covers Skill creation, versioning, publishing, and project-local updates; `kp-credential` manages local API credential use.
+KP Skill provides agent-neutral guidance reusable across Kingdom Planet projects. `kp-app-skill` covers React app initialization, API integration, image optimization, Firebase Hosting previews, and live deployment; `kp-api-skill` covers Firebase Functions initialization, endpoints, workers, isolated testing, deployment, API documentation, and access-role requests; `kp-skill-manager` covers Skill creation, versioning, publishing, and project-local updates; `kp-credential` manages local API credential use.
 
 ## Local API credential helper
 
@@ -13,7 +13,7 @@ KP Skill provides agent-neutral guidance reusable across Kingdom Planet projects
 | Plugin | Version | Description |
 | --- | --- | --- |
 | [`kp-app-skill`](kp-app-skill/README.md) | `2.12.0` | Includes [`kp-app-init`](kp-app-skill/skills/kp-app-init/SKILL.md), [`kp-app-api`](kp-app-skill/skills/kp-app-api/SKILL.md), [`kp-app-deploy`](kp-app-skill/skills/kp-app-deploy/SKILL.md), [`kp-app-deploy-dev`](kp-app-skill/skills/kp-app-deploy-dev/SKILL.md), [`kp-app-deploy-prd`](kp-app-skill/skills/kp-app-deploy-prd/SKILL.md), [`kp-app-preview-release`](kp-app-skill/skills/kp-app-preview-release/SKILL.md), [`kp-app-preview-delete`](kp-app-skill/skills/kp-app-preview-delete/SKILL.md), and [`kp-app-image-optimize`](kp-app-skill/skills/kp-app-image-optimize/SKILL.md). |
-| [`kp-api-skill`](kp-api-skill/README.md) | `1.2.0` | [`kp-api-init`](kp-api-skill/skills/kp-api-init/SKILL.md), [`kp-api-endpoint`](kp-api-skill/skills/kp-api-endpoint/SKILL.md), [`kp-api-worker`](kp-api-skill/skills/kp-api-worker/SKILL.md), [`kp-api-test-deploy`](kp-api-skill/skills/kp-api-test-deploy/SKILL.md), [`kp-api-build`](kp-api-skill/skills/kp-api-build/SKILL.md), [`kp-api-deploy`](kp-api-skill/skills/kp-api-deploy/SKILL.md), and [`kp-api-docs`](kp-api-skill/skills/kp-api-docs/SKILL.md). |
+| [`kp-api-skill`](kp-api-skill/README.md) | `1.3.0` | [`kp-api-init`](kp-api-skill/skills/kp-api-init/SKILL.md), [`kp-api-endpoint`](kp-api-skill/skills/kp-api-endpoint/SKILL.md), [`kp-api-worker`](kp-api-skill/skills/kp-api-worker/SKILL.md), [`kp-api-test-deploy`](kp-api-skill/skills/kp-api-test-deploy/SKILL.md), [`kp-api-build`](kp-api-skill/skills/kp-api-build/SKILL.md), [`kp-api-deploy`](kp-api-skill/skills/kp-api-deploy/SKILL.md), [`kp-api-docs`](kp-api-skill/skills/kp-api-docs/SKILL.md), and [`kp-api-request-role`](kp-api-skill/skills/kp-api-request-role/SKILL.md). |
 | [`kp-skill-manager`](kp-skill-manager/README.md) | `1.2.0` | [`kp-skill-create`](kp-skill-manager/skills/kp-skill-create/SKILL.md), [`kp-skill-release`](kp-skill-manager/skills/kp-skill-release/SKILL.md), and [`kp-skill-install`](kp-skill-manager/skills/kp-skill-install/SKILL.md). |
 | [`kp-credential`](kp-credential/README.md) | `1.1.0` | Includes [`kp-credential`](kp-credential/skills/kp-credential/SKILL.md). |
 
@@ -48,7 +48,7 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
   --skill '*' --agent codex --agent claude-code --agent hermes-agent --agent openclaw --copy --yes
 ~~~
 
-For a new app or API repository, start with that plugin's init Skill. If either required dependency set is missing, the init Skill installs it before setup, installs and verifies the credential CLI in the OS user's environment, and reports the added Skills and paths. After initialization, `kp-app-init` installs the other seven Skills in `kp-app-skill` into the same project and agent scope; it does not install `kp-api-skill`. `kp-api-init` installs only the other six Skills in `kp-api-skill`; it does not install `kp-app-skill`. This plugin-specific expansion happens when the init Skill runs. Existing repositories can install a full plugin set or a named Skill without reinitialization. Claude native plugin installation is separate from Skills CLI copy installation; its manifests declare both required dependencies.
+For a new app or API repository, start with that plugin's init Skill. If either required dependency set is missing, the init Skill installs it before setup, installs and verifies the credential CLI in the OS user's environment, and reports the added Skills and paths. After initialization, `kp-app-init` installs the other seven Skills in `kp-app-skill` into the same project and agent scope; it does not install `kp-api-skill`. `kp-api-init` installs only the other seven Skills in `kp-api-skill`; it does not install `kp-app-skill`. This plugin-specific expansion happens when the init Skill runs. Existing repositories can install a full plugin set or a named Skill without reinitialization. Claude native plugin installation is separate from Skills CLI copy installation; its manifests declare both required dependencies.
 
 ## Repository structure
 
@@ -91,7 +91,8 @@ kp-skill/
 │       ├── kp-api-test-deploy/
 │       ├── kp-api-build/
 │       ├── kp-api-deploy/
-│       └── kp-api-docs/
+│       ├── kp-api-docs/
+│       └── kp-api-request-role/
 ├── kp-skill-manager/
 │   ├── .claude-plugin/plugin.json
 │   ├── README.md
