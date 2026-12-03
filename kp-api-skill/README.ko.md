@@ -1,18 +1,19 @@
 # KP API Skill
 
-버전: 1.2.0
+버전: 1.3.0
 
-`kp-api-skill`은 KP Firebase Functions 저장소에서 새 코드베이스를 준비하고, 필요한 HTTP endpoint와 비동기 worker를 구현·검증·배포하는 프로젝트 로컬 Skill 묶음입니다. 처음 API 저장소를 만드는 경우와 기존 KP API 저장소에 합류하는 경우 모두 사용할 수 있습니다.
+`kp-api-skill`은 KP Firebase Functions 저장소에서 새 코드베이스를 준비하고, 필요한 HTTP endpoint와 비동기 worker를 구현·검증·배포하며 역할 요청을 기록하는 프로젝트 로컬 Skill 묶음입니다. 처음 API 저장소를 만드는 경우와 기존 KP API 저장소에 합류하는 경우 모두 사용할 수 있습니다.
 
 | Skill | 버전 | 언제 사용하나 | 역할 |
 | --- | --- | --- | --- |
-| [`kp-api-init`](skills/kp-api-init/SKILL.md) | `1.1.0` | 새 Firebase Functions 코드베이스와 도메인 router를 처음 만들 때 | 기존 저장소의 Firebase 설정을 조사해 코드베이스·router·개발 지침·환경별 npm script를 준비합니다. |
+| [`kp-api-init`](skills/kp-api-init/SKILL.md) | `1.2.0` | 새 Firebase Functions 코드베이스와 도메인 router를 처음 만들 때 | 기존 저장소의 Firebase 설정을 조사해 코드베이스·router·개발 지침·환경별 npm script를 준비합니다. |
 | [`kp-api-endpoint`](skills/kp-api-endpoint/SKILL.md) | `1.0.1` | 기존 router에 동기 HTTP endpoint를 추가하거나 수정할 때 | 인증, 입력 schema, 권한, 오류 응답, 테스트를 기존 패턴에 맞춰 구현합니다. |
 | [`kp-api-worker`](skills/kp-api-worker/SKILL.md) | `1.0.1` | 요청 시간이 길거나 지연·재시도가 필요한 비동기 작업이 있을 때 | Cloud Tasks 또는 Scheduler 기반 worker를 설계하고 중복·재시도·동시성 경계를 검증합니다. |
 | [`kp-api-test-deploy`](skills/kp-api-test-deploy/SKILL.md) | `1.0.1` | DEV·PRD와 분리된 로컬 emulator 또는 승인된 전용 test project에서 검증할 때 | Unit test와 emulator를 우선하고, 격리된 project에서만 제한된 원격 테스트 배포를 수행합니다. |
 | [`kp-api-build`](skills/kp-api-build/SKILL.md) | `1.0.1` | 도메인 API를 요청받아 필요한 endpoint와 worker를 끝까지 만들 때 | 저장소 상태를 읽고 `init`·`endpoint`·`worker`·테스트를 필요한 만큼 조합하는 진입 Skill입니다. |
 | [`kp-api-deploy`](skills/kp-api-deploy/SKILL.md) | `1.0.1` | 사용자가 DEV 또는 PRD 배포를 명시했을 때 | 테스트 결과와 Firebase project, function 범위, 인증 주체와 권한을 확인하고 선택한 함수만 배포합니다. |
 | [`kp-api-docs`](skills/kp-api-docs/SKILL.md) | `1.0.1` | 실제 배포된 공개 API를 Developer Center 문서에 반영할 때 | 로컬 Center 저장소에 공개 contract만 기록하고 1일 Preview와 임시 callback을 정리합니다. |
+| [`kp-api-request-role`](skills/kp-api-request-role/SKILL.md) | `1.0.0` | KP API·Worker·GitHub App·GCP 권한 요청을 작성하거나 정정할 때 | 권한과 선행 조건을 조사하고 지정된 Notion 역할 요청 양식에 기록합니다. |
 
 ## 구조 선택 기준
 
@@ -53,7 +54,7 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
   --skill kp-api-init --agent codex --copy --yes
 ~~~
 
-이 명령은 `kp-api-init` 하나를 설치합니다. 초기화 전에 해당 Skill이 필수 manager·credential 전체가 있는지 확인하고 빠진 항목을 자동 설치합니다. 초기화가 끝나면 `kp-api-skill`의 다른 여섯 Skill을 같은 프로젝트·에이전트 경로에 설치합니다. `kp-app-skill`은 자동 설치 대상이 아닙니다. 설치 경로 예시는 다음과 같습니다.
+이 명령은 `kp-api-init` 하나를 설치합니다. 초기화 전에 해당 Skill이 필수 manager·credential 전체가 있는지 확인하고 빠진 항목을 자동 설치합니다. 초기화가 끝나면 `kp-api-skill`의 다른 일곱 Skill을 같은 프로젝트·에이전트 경로에 설치합니다. `kp-app-skill`은 자동 설치 대상이 아닙니다. 설치 경로 예시는 다음과 같습니다.
 
 ~~~text
 <project>/.agents/skills/
@@ -67,7 +68,8 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
 ├── kp-api-test-deploy/
 ├── kp-api-build/
 ├── kp-api-deploy/
-└── kp-api-docs/
+├── kp-api-docs/
+└── kp-api-request-role/
 ~~~
 
 Claude Code에서는 `.agents/skills/` 대신 `.claude/skills/`를 사용합니다. 초기 router는 `$kp-api-test-deploy`로 먼저 검증합니다. 실제 DEV 또는 PRD 배포는 사용자가 환경과 배포 범위를 명시한 경우에만 `$kp-api-deploy` 절차를 따릅니다.

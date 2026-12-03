@@ -28,11 +28,11 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
 
 Skills CLI는 플러그인 이름으로 디렉터리를 중첩하지 않습니다. 각 Skill은 `<agent-project-skill-dir>/<skill-name>/` 아래에 직접 놓입니다. 예를 들어 Codex에서는 `.agents/skills/kp-api-init/`, Claude Code에서는 `.claude/skills/kp-api-init/`입니다.
 
-초기화가 끝난 뒤 기존 API Skill 파일·버전·사용자 수정을 확인하고, 없는 Skill만 설치합니다. 다른 여섯 Skill이 모두 없다면 다음 명령을 사용합니다.
+초기화가 끝난 뒤 기존 API Skill 파일·버전·사용자 수정을 확인하고, 없는 Skill만 설치합니다. 다른 일곱 Skill이 모두 없다면 다음 명령을 사용합니다.
 
 ~~~sh
 npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill/skills \
-  --skill kp-api-endpoint kp-api-worker kp-api-test-deploy kp-api-build kp-api-deploy kp-api-docs \
+  --skill kp-api-endpoint kp-api-worker kp-api-test-deploy kp-api-build kp-api-deploy kp-api-docs kp-api-request-role \
   --agent codex --copy --yes
 ~~~
 
@@ -50,7 +50,8 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
 ├── kp-api-test-deploy/
 ├── kp-api-build/
 ├── kp-api-deploy/
-└── kp-api-docs/
+├── kp-api-docs/
+└── kp-api-request-role/
 ~~~
 
 Claude Code에서는 같은 Skill 이름의 폴더가 `.claude/skills/` 바로 아래에 놓입니다. plugin 이름을 위한 상위 폴더는 없습니다.
@@ -83,7 +84,7 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
 
 ## 설치 확인과 업데이트
 
-- `kp-skill-manager` 세 Skill, `kp-credential` 전체 Skill, API 플러그인의 일곱 Skill 및 연결된 참조 자료가 프로젝트 경로에 있는지 확인합니다.
+- `kp-skill-manager` 세 Skill, `kp-credential` 전체 Skill, API 플러그인의 여덟 Skill 및 연결된 참조 자료가 프로젝트 경로에 있는지 확인합니다.
 - `kp-credential` CLI가 OS 사용자 전역 npm 환경에 설치돼 있고 `kp-credential --version`과 일반 command lookup이 성공하는지 확인합니다.
 - 각 Skill의 `metadata.version`이 해당 plugin version과 일치하는지 확인합니다.
 - 설치 결과를 `git status --short`로 확인하고 사용자 local 수정 사항을 보존합니다.

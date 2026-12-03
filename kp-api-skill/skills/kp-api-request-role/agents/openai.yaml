@@ -1,0 +1,7 @@
+interface:
+  display_name: "KP API Role Request"
+  short_description: "API·Worker·GitHub 권한 요청을 작성"
+  default_prompt: "KP 권한 요청을 기존 Notion 양식으로 작성하거나 정정할 때 $kp-api-request-role을 사용해 주세요."
+
+policy:
+  allow_implicit_invocation: true

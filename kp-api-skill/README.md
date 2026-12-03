@@ -1,18 +1,19 @@
 # KP API Skill
 
-Version: 1.2.0
+Version: 1.3.0
 
-`kp-api-skill` provides project-local Skills for initializing Firebase Functions codebases and for implementing, validating, and deploying the HTTP endpoints and asynchronous workers a KP API needs. It supports both new APIs and existing API repositories.
+`kp-api-skill` provides project-local Skills for initializing Firebase Functions codebases, implementing, validating, and deploying HTTP endpoints and asynchronous workers, and recording access-role requests for KP APIs. It supports both new APIs and existing API repositories.
 
 | Skill | Version | When to use | Purpose |
 | --- | --- | --- | --- |
-| [`kp-api-init`](skills/kp-api-init/SKILL.md) | `1.1.0` | Creating a Firebase Functions codebase and domain router | Inspect existing Firebase configuration and prepare the codebase, router, project guidance, and environment-specific npm scripts. |
+| [`kp-api-init`](skills/kp-api-init/SKILL.md) | `1.2.0` | Creating a Firebase Functions codebase and domain router | Inspect existing Firebase configuration and prepare the codebase, router, project guidance, and environment-specific npm scripts. |
 | [`kp-api-endpoint`](skills/kp-api-endpoint/SKILL.md) | `1.0.1` | Adding or changing a synchronous HTTP endpoint in an existing router | Implement authentication, input validation, authorization, errors, and tests using the repository's patterns. |
 | [`kp-api-worker`](skills/kp-api-worker/SKILL.md) | `1.0.1` | When work needs asynchronous execution, retries, or scheduling | Design Cloud Tasks or Scheduler workers and verify idempotency, retries, and concurrency boundaries. |
 | [`kp-api-test-deploy`](skills/kp-api-test-deploy/SKILL.md) | `1.0.1` | Testing outside DEV and PRD | Prefer unit tests and local emulators; use a remote test project only after verifying isolation. |
 | [`kp-api-build`](skills/kp-api-build/SKILL.md) | `1.0.1` | Building a requested domain API end to end | Inspect the repository and combine `init`, `endpoint`, `worker`, and isolated testing only as needed. |
 | [`kp-api-deploy`](skills/kp-api-deploy/SKILL.md) | `1.0.1` | When the user explicitly requests a DEV or PRD deployment | Verify test evidence, Firebase project, function scope, identity, and permissions before deploying selected functions. |
 | [`kp-api-docs`](skills/kp-api-docs/SKILL.md) | `1.0.1` | Documenting a deployed public API in Developer Center | Update the local Center repository, expose only public contracts, and use a one-day preview with callback cleanup. |
+| [`kp-api-request-role`](skills/kp-api-request-role/SKILL.md) | `1.0.0` | Creating or correcting access requests for KP APIs, workers, GitHub Apps, and GCP resources | Investigate permissions and prerequisites, then update the designated Notion role-request form. |
 
 Create one Firebase Functions codebase and domain router when a domain is introduced. Add synchronous endpoints to the existing router. Add a worker only when the requested workflow needs independent execution, longer processing, retries, or scheduling. Do not create a new codebase or Cloud Function for every endpoint. Separate HTTP and background resources when their contracts, permissions, or lifecycles justify it.
 
@@ -51,7 +52,7 @@ npx skills add https://github.com/kingdompla-net/kp-skill/tree/main/kp-api-skill
   --skill kp-api-init --agent codex --copy --yes
 ~~~
 
-This command installs `kp-api-init`. Before initialization, that Skill checks for the required manager and credential sets and installs any missing Skills. When initialization finishes, it installs the other six Skills in `kp-api-skill` into the same project and agent scope. It does not install `kp-app-skill`. A Codex project tree looks like this:
+This command installs `kp-api-init`. Before initialization, that Skill checks for the required manager and credential sets and installs any missing Skills. When initialization finishes, it installs the other seven Skills in `kp-api-skill` into the same project and agent scope. It does not install `kp-app-skill`. A Codex project tree looks like this:
 
 ~~~text
 <project>/.agents/skills/
@@ -65,7 +66,8 @@ This command installs `kp-api-init`. Before initialization, that Skill checks fo
 ├── kp-api-test-deploy/
 ├── kp-api-build/
 ├── kp-api-deploy/
-└── kp-api-docs/
+├── kp-api-docs/
+└── kp-api-request-role/
 ~~~
 
 Claude Code uses `.claude/skills/` instead of `.agents/skills/`. Test the initial router with `$kp-api-test-deploy`; deploying it to DEV or PRD still requires an explicit request and follows `$kp-api-deploy`.
